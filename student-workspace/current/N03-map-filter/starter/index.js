@@ -7,6 +7,7 @@
  */
 function doubleNumbers(numbers) {
   // TODO: Utiliser .map() pour doubler
+  return numbers.map(n => n*2)
 }
 
 /**
@@ -14,6 +15,12 @@ function doubleNumbers(numbers) {
  */
 function filterEven(numbers) {
   // TODO: Utiliser .filter() avec isEven
+  return numbers.filter(n=>{
+    if (n<0){
+      n = n * -1
+    }
+    return (n%2 === 1) ? false : true
+  })
 }
 
 /**
@@ -21,6 +28,15 @@ function filterEven(numbers) {
  */
 function evenDoubled(numbers) {
   // TODO: Chaîner .filter().map()
+  return numbers.filter(n=>{
+    if (n<0){
+      n = n * -1
+    }
+    return (n%2 === 1) ? false : true
+  })
+  .map(
+    n => n*2
+  )
 }
 
 /**
