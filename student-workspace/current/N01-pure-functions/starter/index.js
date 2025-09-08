@@ -16,6 +16,7 @@
  */
 function add(a, b) {
   // TODO: Retourner la somme de a et b
+  return a + b
 }
 
 /**
@@ -26,6 +27,10 @@ function add(a, b) {
 function isEven(n) {
   // TODO: Retourner true si n est pair, false sinon
   // Indice: utilisez l'opérateur modulo (%)
+  if (n<0){
+    n = n * -1
+  }
+  return (n%2 === 1) ? false : true
 }
 
 /**
@@ -36,6 +41,9 @@ function isEven(n) {
 function sum(arr) {
   // TODO: Retourner la somme de tous les éléments du tableau
   // Indice: vous pouvez utiliser une boucle ou une méthode tableau
+  result = 0
+  arr.forEach(ele => result += ele)
+  return result
 }
 
 /**
