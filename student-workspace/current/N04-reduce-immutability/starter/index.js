@@ -7,28 +7,52 @@
  */
 function sum(numbers) {
   // TODO: numbers.reduce((acc,n)=>acc+n, 0)
+  return numbers.reduce((acc, n) => acc+n, 0)
 }
+
+// // tests
+// console.log(sum([1,2,3])) // >> 6
+// console.log(sum([-2,23,178])) // >> 199
+// console.log(sum([])) // >> 0
 
 /**
  * Produit via reduce
  */
 function product(numbers) {
   // TODO: numbers.reduce((acc,n)=>acc*n, 1)
+  return numbers.reduce((acc, n) => acc*n, 1)
 }
+
+// // tests
+// console.log(product([1,2,3])) // >> 6
+// console.log(product([-2,6,31])) // >> -372
+// console.log(product([])) // 0
 
 /**
  * Compte occurrences d'éléments (immutabilité)
  */
 function frequencyMap(values) {
   // TODO: Construire { valeur: compteur } sans muter l'accumulateur original
+  let count = 0;
+  values.forEach(ele => count += ele); 
+  return count
 }
+
+// // tests
+// console.log(frequencyMap([1,2,3])) // >> 6
+// console.log(sum([-2,23,178])) // >> 199
+// console.log(frequencyMap([])) // 0
 
 /**
  * Concatène chaînes avec séparateur via reduce
  */
 function joinWith(values, sep = ',') {
   // TODO: Implémenter join via reduce
+  return values.reduce((acc, n) => acc+sep+n)
 }
+
+// tests
+// console.log(joinWith(["un", "deux"]))
 
 /**
  * Supplément: 20 défis (Reduce / Immutabilité)
