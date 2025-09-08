@@ -7,6 +7,7 @@
  */
 function createCounter(start = 0) {
   // TODO: Retourner { next:()=>++count, value:()=>count }
+  return {next:()=> ++ count, value:()=>count}
 }
 
 /**
