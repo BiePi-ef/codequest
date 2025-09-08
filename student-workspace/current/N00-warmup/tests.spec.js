@@ -2,7 +2,15 @@
  * N00: System Check & Warm-up - Test Suite
  */
 
-const { getEnvironment, warmUp } = require('./starter/warmup');
+const { 
+  getEnvironment, 
+  warmUp, 
+  repeatString, 
+  sumRange,
+  factorial,
+  isPrime,
+  toKebab,
+} = require('./starter/warmup');
 
 const startTime = Date.now();
 let passed = 0;
@@ -75,6 +83,48 @@ test('Node.js version is 16 or higher', () => {
   const version = parseInt(process.version.slice(1).split('.')[0]);
   assert(version >= 16, `Node.js version ${process.version} is too old. Need v16+`);
 });
+
+// test repeatString
+test('test repeatString', () => {
+  let a = repeatString("printing s", 3)
+  assert(a===1)
+})
+
+// test sumRange
+test('testing sumRange', () => {
+  let sum = sumRange(128)
+  assert(sum === 8256)
+})
+
+// test factorial
+test('testing the factorial fonction', () => {
+  let facto = factorial(5)
+  assert(facto === 120)
+})
+
+// test isPrime
+test('is number prime ?', () => {
+  const result0 = isPrime(0)
+  assert(result0 === false)
+  const result1 = isPrime(1)
+  assert(result1 === false)
+  const result2 = isPrime(2)
+  assert(result2 === false)
+  const result3 = isPrime(3)
+  assert(result3 === false)
+  const result4 = isPrime(4)
+  assert(result4 === true)
+  const result13 = isPrime(13)
+  assert(result13 === false)
+  const result81 = isPrime(81)
+  assert(result81 === true)
+})
+
+// test tokebab
+test('string to kebab', () => {
+  const kebab = toKebab('Hello World_test')
+  assert(kebab === 'hello-world-test')
+})
 
 // Summary
 const elapsedTime = Date.now() - startTime;

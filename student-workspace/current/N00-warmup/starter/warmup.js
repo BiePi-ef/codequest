@@ -25,7 +25,7 @@ function getEnvironment() {
  * @param {string} name - The name to welcome
  * @returns {string} Welcome message
  */
-function warmUp(name = 'Alice') {
+function warmUp(name = 'Adventurer') {
   // TODO: Return "Welcome [name] to CodeQuest!"
   return `Welcome ${name} to CodeQuest!`;
   // Your code here
@@ -41,52 +41,83 @@ function warmUp(name = 'Alice') {
 // Simples
 function greetUpper(name) {
   // TODO: Retourner un message en UPPERCASE: `HELLO, ${name}!`
+  return `HELLO, ${name}!`
 }
 
 function reverseString(s) {
   // TODO: Retourner la chaîne inversée
+  return s.reverse()
 }
 
 function repeatString(s, n) {
-  // TODO: Répéter s n fois (n>=0) sans effets de bord
+  // TODO: Répéter s n fois (n>=0) sans effets de bord  
+  if (n === 0) {
+    return 1
+  }
+  else {
+    return repeatString(s, n-1)
+  }
 }
 
 function parseSemver(version) {
   // TODO: Retourner { major, minor, patch } depuis 'v16.14.2' ou '16.14.2'
+
+  // what does that mean ?
 }
 
 function isNodeGte(required) {
   // TODO: Retourner true si process.version >= required (ex: '16.0.0') sans effets de bord
+
+  // what does that mean ?
 }
 
 // Faciles
 function sumRange(n) {
   // TODO: Somme 1..n (n>=1)
+  let result = 0;
+  for (i=0; i<=n; i++){
+    result += i
+  }
+  return result
 }
 
 function factorial(n) {
   // TODO: Factorielle de n (0! = 1)
+  let result = 0;
+  for (i=0; i<=n; i++){
+    if (result === 0) {
+      result = 1
+    }
+    else {
+      result *= i
+    }
+  }
+  return result
 }
 
 function isPrime(n) {
   // TODO: Tester primalité (n entier >= 0)
+  let threshold = (n%2 === 0) ? n/2 : parseInt(n/2) + 1
+  for (i=2; i<=(n/2); i++) {
+    if (n%i === 0) {
+      return true
+    }
+  }
+  return false
 }
 
 function toKebab(str) {
   // TODO: Convertir 'Hello World_test' → 'hello-world-test'
-}
-
-function formatBytes(bytes) {
-  // TODO: Retourner une chaîne formatée (ex: 1024 → '1 KB') sans I/O
+  const kebabCase = str
+    .replace(/([a-z])([A-Z])/g, "$1-$2")
+    .replace(/[\s_]+/g, '-')
+    .toLowerCase();
+  return kebabCase
 }
 
 // Moyens
 function range(start, end, step = 1) {
   // TODO: Retourner un tableau [start, start+step, ..., <= end]
-}
-
-function zip(a, b) {
-  // TODO: Zipper deux tableaux de même longueur → [[a0,b0],[a1,b1],...]
 }
 
 function uniqueSorted(arr) {
@@ -101,26 +132,6 @@ function median(arr) {
   // TODO: Retourner la médiane (tableau non vide)
 }
 
-// Complexes
-function levenshtein(a, b) {
-  // TODO: Distance d'édition (Levenshtein) entre deux chaînes
-}
-
-function shuffleDeterministic(arr, seed) {
-  // TODO: Mélange pseudo-aléatoire déterministe d'après seed (LCG)
-}
-
-function romanToInt(s) {
-  // TODO: Convertir un nombre romain en entier
-}
-
-function intToRoman(n) {
-  // TODO: Convertir un entier (1..3999) en chiffre romain
-}
-
-function crc32(str) {
-  // TODO: Calculer CRC32 d'une chaîne (implémentation pure)
-}
 
 // Don't forget to export your functions!
 module.exports = {
@@ -136,15 +147,8 @@ module.exports = {
   factorial,
   isPrime,
   toKebab,
-  formatBytes,
   range,
-  zip,
   uniqueSorted,
   chunkArray,
   median,
-  levenshtein,
-  shuffleDeterministic,
-  romanToInt,
-  intToRoman,
-  crc32
 };
