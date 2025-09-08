@@ -1,6 +1,6 @@
 {
   "currentAct": 1,
-  "currentScene": "N00-warmup",
+  "currentScene": "N01-pure-functions",
   "completedScenes": [
     "N00-intro",
     "N01-functions"
@@ -46,10 +46,10 @@
     },
     "N01-pure-functions": {
       "startTime": "2025-09-08T04:55:57.066Z",
-      "attempts": 4,
-      "status": "failed",
-      "timeSpent": 185,
-      "lastValidation": "2025-09-08T08:01:03.233Z"
+      "attempts": 15,
+      "status": "base",
+      "timeSpent": 528,
+      "lastValidation": "2025-09-08T13:43:50.548Z"
     },
     "N00-warmup-tutorial": {
       "startTime": "2025-09-08T05:47:39.034Z",
@@ -59,13 +59,14 @@
     },
     "N02-destructuring": {
       "startTime": "2025-09-08T05:47:48.847Z",
-      "attempts": 0,
-      "status": "started",
-      "timeSpent": 0
+      "attempts": 7,
+      "status": "base",
+      "timeSpent": 485,
+      "lastValidation": "2025-09-08T13:52:38.928Z"
     }
   },
   "hintsUsed": {},
   "totalScore": 0,
   "studentId": "student",
-  "lastUpdated": "2025-09-08T09:56:03.065Z"
+  "lastUpdated": "2025-09-08T13:52:38.928Z"
 }
